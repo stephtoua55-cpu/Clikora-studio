@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Clikora Studio — Espace business</title><link rel="stylesheet" href="/styles.css"></head>
+<body>
+<header class="top"><a class="brand" href="#"><span class="brand-mark">C</span> clikora<span class="blue">studio</span></a><div class="top-right"><span id="userEmail" class="muted"></span><button id="logoutBtn" class="btn ghost hidden">Déconnexion</button></div></header>
+<main class="shell">
+<section id="authPanel" class="auth card">
+  <div class="eyebrow">VOTRE ESPACE DE CROISSANCE</div><h1>Développez votre activité, simplement.</h1><p class="muted">Gérez vos produits, vos campagnes et vos ventes. Préparez vos publications avec l'assistant IA.</p>
+  <div class="tabs"><button id="loginTab" class="tab active">Connexion</button><button id="signupTab" class="tab">Créer un compte</button></div>
+  <form id="authForm"><label>Adresse e-mail</label><input id="email" type="email" required placeholder="vous@exemple.com"><label>Mot de passe</label><input id="password" type="password" minlength="8" required placeholder="8 caractères minimum"><button id="authSubmit" class="btn primary full">Se connecter</button></form><p id="authMessage" class="message"></p>
+</section>
+<section id="appPanel" class="hidden">
+  <div class="welcome"><div><div class="eyebrow">VOTRE TABLEAU DE BORD</div><h1>Bonjour, bienvenue sur Clikora.</h1><p>Tout ce qu'il faut pour organiser et suivre votre activité.</p></div><span class="badge">VERSION BÊTA</span></div>
+  <div class="stats"><article class="stat"><span>Produits</span><b id="productCount">0</b></article><article class="stat"><span>Campagnes</span><b id="campaignCount">0</b></article><article class="stat"><span>Ventes enregistrées</span><b id="salesTotal">0 FCFA</b></article></div>
+  <div class="layout">
+    <section class="card"><div class="section-title"><div><div class="eyebrow">MARKETING</div><h2>Assistant de publication IA</h2></div><span class="icon">✦</span></div>
+      <label>Nom de votre activité</label><input id="business" placeholder="Ex. Clikora">
+      <label>Public cible</label><input id="audience" placeholder="Ex. commerçants, étudiants…">
+      <label>Produit ou service</label><input id="postProduct" placeholder="Ex. guide numérique">
+      <label>Bénéfice réel pour le client</label><textarea id="benefit" rows="2" placeholder="Ex. apprendre à mieux organiser ses révisions"></textarea>
+      <div class="row"><div><label>Plateforme</label><select id="platform"><option>Facebook</option><option>WhatsApp</option><option>Instagram</option><option>TikTok</option></select></div><div><label>Ton</label><select id="tone"><option>convaincant</option><option>informatif</option><option>chaleureux</option><option>court et direct</option></select></div></div>
+      <button id="generateBtn" class="btn primary">✦ Générer une publication</button><div id="aiOutput" class="output">Votre proposition apparaîtra ici.</div><button id="copyBtn" class="btn ghost">Copier le texte</button>
+    </section>
+    <section class="card"><div class="eyebrow">CATALOGUE</div><h2>Vos produits</h2><form id="productForm"><label>Nom du produit</label><input id="productName" required placeholder="Nom du produit"><label>Prix (FCFA)</label><input id="productPrice" type="number" min="0" required placeholder="2500"><label>Description</label><textarea id="productDesc" rows="2" placeholder="Description courte"></textarea><button class="btn primary">Ajouter le produit</button></form><div id="products" class="records"></div></section>
+    <section class="card"><div class="eyebrow">ORGANISATION</div><h2>Campagnes</h2><form id="campaignForm"><label>Nom de la campagne</label><input id="campaignName" required placeholder="Lancement de mon ebook"><label>Date prévue</label><input id="campaignDate" type="date" required><label>Canal</label><select id="campaignChannel"><option>Facebook</option><option>WhatsApp</option><option>Instagram</option><option>TikTok</option></select><button class="btn primary">Planifier</button></form><div id="campaigns" class="records"></div></section>
+    <section class="card"><div class="eyebrow">SUIVI COMMERCIAL</div><h2>Enregistrer une vente</h2><form id="saleForm"><label>Produit vendu</label><input id="saleName" required placeholder="Nom du produit"><label>Montant encaissé (FCFA)</label><input id="saleAmount" type="number" min="0" required placeholder="2500"><button class="btn primary">Enregistrer</button></form><div id="sales" class="records"></div></section>
+  </div>
+  <p class="footnote">Les données métier sont liées à votre compte Supabase. Cette bêta ne traite pas encore les paiements clients et ne programme pas automatiquement les publications.</p>
+</section>
+</main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="/app.js"></script></body></html>
